@@ -59,12 +59,46 @@
     if (!range || !before || !divider) return;
 
     var apply = function (v) {
+      v = Math.max(0, Math.min(100, v));
       before.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
       divider.style.left = v + "%";
+      if (Number(range.value) !== v) range.value = v;
     };
+
+    var applyFromClientX = function (clientX) {
+      var rect = ba.getBoundingClientRect();
+      if (!rect.width) return;
+      apply(((clientX - rect.left) / rect.width) * 100);
+    };
+
+    // Keyboard support (arrow keys) via the underlying range input.
     range.addEventListener("input", function () { apply(Number(range.value)); });
     range.addEventListener("focus", function () { ba.classList.add("is-focus"); });
     range.addEventListener("blur", function () { ba.classList.remove("is-focus"); });
+
+    // Pointer drag anywhere on the frame — works for touch (Safari), mouse and pen.
+    var dragging = false;
+    ba.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      ba.classList.add("is-drag");
+      if (ba.setPointerCapture) {
+        try { ba.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      applyFromClientX(e.clientX);
+      e.preventDefault();
+    });
+    ba.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      applyFromClientX(e.clientX);
+      e.preventDefault();
+    });
+    var endDrag = function () {
+      dragging = false;
+      ba.classList.remove("is-drag");
+    };
+    ba.addEventListener("pointerup", endDrag);
+    ba.addEventListener("pointercancel", endDrag);
+
     apply(Number(range.value));
   });
 

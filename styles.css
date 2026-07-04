@@ -416,6 +416,8 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
   user-select: none;
   background: var(--green-800);
+  cursor: ew-resize;
+  touch-action: pan-y;
 }
 .ba-img {
   position: absolute;
@@ -475,6 +477,7 @@ img { max-width: 100%; display: block; }
   font-size: 1rem;
   line-height: 1;
 }
+/* Keyboard-only: drag is handled by pointer events on the .ba frame. */
 .ba-range {
   position: absolute;
   inset: 0;
@@ -483,25 +486,11 @@ img { max-width: 100%; display: block; }
   margin: 0;
   padding: 0;
   opacity: 0;
-  cursor: ew-resize;
+  pointer-events: none;
   z-index: 5;
-  touch-action: pan-y;
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
-}
-.ba-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 44px;
-  height: 100%;
-  cursor: ew-resize;
-}
-.ba-range::-moz-range-thumb {
-  width: 44px;
-  height: 100%;
-  border: 0;
-  background: transparent;
-  cursor: ew-resize;
 }
 .ba.is-focus .ba-grip {
   outline: 3px solid var(--amber-400);
