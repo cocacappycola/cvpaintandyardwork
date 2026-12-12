@@ -1,0 +1,78 @@
+/* Winter additions, loaded after styles.css. Same palette as the summer site. */
+:root { --ice: #e9f1f4; --ice-line: #cfdfe5; }
+
+.hero-winter {
+  background:
+    radial-gradient(900px 420px at 88% -10%, rgba(207, 223, 229, 0.75), transparent 60%),
+    linear-gradient(180deg, var(--cream) 0%, var(--ice) 100%);
+}
+.snowfall { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.snowfall span {
+  position: absolute; top: -10px; width: 7px; height: 7px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 4px rgba(20, 42, 28, 0.15); opacity: 0.9;
+  animation: snow 11s linear infinite;
+}
+@keyframes snow { to { transform: translateY(640px) translateX(30px); opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
+
+.pass-card {
+  position: relative; z-index: 2; width: 100%; max-width: 400px;
+  background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  overflow: hidden; border: 1px solid var(--line);
+}
+.pass-card-head { background: var(--green-700); color: var(--cream); padding: 1.2rem 1.5rem; }
+.pass-card-head strong { display: block; font-family: var(--font-head); font-size: 1.5rem; color: var(--amber-400); }
+.pass-card-head span { font-size: 0.92rem; }
+.pass-card-body { padding: 1.2rem 1.5rem 1.4rem; }
+.pass-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.pass-row:last-of-type { border-bottom: 0; }
+.pass-row b { font-family: var(--font-head); font-size: 1.35rem; color: var(--green-700); }
+.pass-note { margin: 0.8rem 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+
+.draft-tag {
+  display: inline-block; background: #c0392b; color: #fff; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.08em; padding: 0.2rem 0.6rem; border-radius: 6px; vertical-align: middle;
+}
+.pass-card .draft-tag { position: absolute; top: 0.8rem; right: 0.8rem; }
+
+.price-table { width: 100%; max-width: 760px; margin: 0 auto; border-collapse: collapse; background: var(--white);
+  border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.price-table th, .price-table td { padding: 0.9rem 1.1rem; text-align: left; border-bottom: 1px solid var(--line); }
+.price-table th { background: var(--green-800); color: var(--cream); font-weight: 600; font-size: 0.92rem; }
+.price-table td.num, .price-table th.num { text-align: right; }
+.price-table td.num { font-weight: 700; color: var(--green-700); }
+.price-table tr:last-child td { border-bottom: 0; }
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; max-width: 760px; margin: 1.6rem auto 0; }
+.price-box { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.3rem 1.5rem; }
+.price-box h3 { font-size: 1.15rem; }
+.price-box ul { list-style: none; margin: 0; padding: 0; }
+.price-box li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; color: var(--ink-soft); }
+.price-box li b { color: var(--ink); }
+.price-foot { max-width: 760px; margin: 1.2rem auto 0; text-align: center; color: var(--ink-soft); font-size: 0.95rem; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.6rem; position: relative; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--green-700); color: var(--amber-400); font-family: var(--font-head); font-weight: 700; margin-bottom: 0.9rem;
+}
+.steps h3 { font-size: 1.15rem; }
+.steps p { margin: 0; color: var(--ink-soft); }
+
+.photo-slot {
+  aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; padding: 1.5rem;
+  background: repeating-linear-gradient(45deg, var(--cream), var(--cream) 12px, var(--cream-200) 12px, var(--cream-200) 24px);
+  border-bottom: 1px dashed var(--line); color: var(--ink-soft); font-weight: 600;
+}
+.photo-slot small { display: block; font-weight: 400; margin-top: 0.3rem; }
+
+.text-cta { display: inline-flex; flex-direction: column; background: rgba(255,255,255,0.08); border: 1px solid rgba(243,185,95,0.5);
+  border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1.2rem; }
+.text-cta a { color: var(--amber-400); font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; }
+
+@media (max-width: 860px) {
+  .steps, .price-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 880px) {
+  .hero-winter .hero-art { order: 0; min-height: 0; }
+}
